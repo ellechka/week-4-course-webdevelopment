@@ -1,4 +1,5 @@
 import {useLocation, useNavigate} from "react-router";
+import Likes from "../components/Likes.jsx";
 
 const Single = () => {
   const {state} = useLocation();
@@ -10,16 +11,17 @@ const Single = () => {
   }
 
   return (
-    <div className="single-container">
-      <button className="go-back-btn" type="button" onClick={() => navigate(-1)}>← Go back</button>
-      <h2>{item.title}</h2>
-      <p>{item.description}</p>
-      <p>Owner: {item.username}</p>
+    <div className="flex flex-col items-center justify-center p-0">
+      <button className="mb-0 w-[18vw] cursor-pointer self-start border-0 bg-[#EDEDFD] pt-5 text-left text-[20px] font-normal hover:font-bold" type="button" onClick={() => navigate(-1)}>← Go back</button>
+      <h2 className="text-center text-[25px] text-[#5B1C37]">{item.title}</h2>
+      <p className="text-[#BB9BB0]">{item.description}</p>
+      <p className="text-[#BB9BB0]">Owner: {item.username}</p>
+      <Likes mediaId={item.media_id} />
 
       {item.media_type.startsWith('image/') ? (
-        <img src={item.filename} alt={item.title} />
+        <img className="rounded-[10px]" src={item.filename} alt={item.title} />
       ) : item.media_type.startsWith('video/') ? (
-        <video src={item.filename} controls />
+        <video className="rounded-[10px]" src={item.filename} controls />
       ) : null}
     </div>
   );

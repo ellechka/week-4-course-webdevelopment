@@ -6,10 +6,11 @@ const UPLOAD_SERVER_URL = import.meta.env.VITE_UPLOAD_SERVER;
 
 const fetchData = async (url, options) => {
   const response = await fetch(url, options);
-  const data = await response.json();
+  const responseText = await response.text();
+  const data = responseText ? JSON.parse(responseText) : null;
 
   if (!response.ok) {
-    throw new Error(data.message || "Request failed");
+    throw new Error(data?.message || "Request failed");
   }
   return data;
 };
@@ -79,6 +80,26 @@ const useMedia = () => {
   const [mediaArray, setMediaArray] = useState([]);
   const [error, setError] = useState('');
 
+  const deleteMedia = async (mediaId, token) => {
+    return fetchData(`${MEDIA_API_URL}/media/${mediaId}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  };
+
+  const modifyMedia = async (mediaId, mediaData, token) => {
+    return fetchData(`${MEDIA_API_URL}/media/${mediaId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(mediaData),
+    });
+  };
+
   const postMedia = async (fileData, inputs, token, file) => {
     const uploadedFile = fileData.data ?? fileData;
     if (!uploadedFile.filename) {
@@ -136,7 +157,57 @@ const useMedia = () => {
     loadMedia();
   }, []);
 
-  return {mediaArray, error, postMedia};
+  return {mediaArray, error, postMedia, deleteMedia, modifyMedia};
 };
 
-export { useMedia, useAuthentication, useUser, useFile };
+const useLike = () => {
+  const postLike = useCallback(async (mediaId, token) => {
+    return fetchData(`${MEDIA_API_URL}/likes`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({media_id: mediaId}),
+    });
+  }, []);
+
+  const deleteLike = useCallback(async (likeId, token) => {
+    return fetchData(`${MEDIA_API_URL}/likes/${likeId}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }, []);
+
+  const getLikeCountByMediaId = useCallback(async (mediaId) => {
+    try {
+      return await fetchData(`${MEDIA_API_URL}/likes/count/${mediaId}`);
+    } catch (error) {
+      if (error.message === "No likes found") {
+        return {count: 0};
+      }
+      throw error;
+    }
+  }, []);
+
+  const getLikeByUser = useCallback(async (mediaId, token) => {
+    try {
+      return await fetchData(`${MEDIA_API_URL}/likes/bymedia/user/${mediaId}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+    } catch (error) {
+      if (error.message === "Like not found") {
+        return null;
+      }
+      throw error;
+    }
+  }, []);
+
+  return {postLike, deleteLike, getLikeCountByMediaId, getLikeByUser};
+};
+
+export { useMedia, useAuthentication, useUser, useFile, useLike };
