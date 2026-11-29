@@ -90,65 +90,6 @@
   outline-offset: 3px;
 }
 
-.profile-card {
-  width: min(100% - 2rem, 40rem);
-  margin: clamp(2rem, 8vh, 5rem) auto;
-  padding: clamp(1.5rem, 5vw, 2.5rem);
-  border: 1px solid #d7d4e8;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 12px 32px rgb(69 79 115 / 12%);
-}
-
-.profile-eyebrow {
-  margin: 0 0 0.5rem;
-  color: #576490;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-align: center;
-  text-transform: uppercase;
-}
-
-.profile-username {
-  margin: 0 0 1.75rem;
-  color: #5b1c37;
-  font-size: clamp(1.75rem, 6vw, 2.5rem);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.profile-details {
-  display: grid;
-  gap: 0.75rem;
-  margin: 0;
-}
-
-.profile-details > div {
-  display: grid;
-  grid-template-columns: minmax(7rem, 1fr) 2fr;
-  gap: 1rem;
-  padding: 0.9rem 1rem;
-  border-radius: 8px;
-  background: #f5f4fa;
-}
-
-.profile-details dt {
-  color: #576490;
-  font-weight: 700;
-}
-
-.profile-details dd {
-  margin: 0;
-  color: #292a40;
-  overflow-wrap: anywhere;
-}
-
-.profile-message {
-  color: #474977;
-  text-align: center;
-}
-
 .upload-card {
   width: min(100% - 2rem, 40rem);
   margin: clamp(2rem, 8vh, 5rem) auto;
@@ -193,11 +134,4 @@
 .upload-error {
   margin: 0;
   color: #a3213c;
-}
-
-@media (max-width: 480px) {
-  .profile-details > div {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
-  }
 }

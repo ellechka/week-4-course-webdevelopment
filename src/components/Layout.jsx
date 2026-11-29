@@ -12,8 +12,8 @@ const Layout = () => {
   return (
     <div>
       <header>
-        <nav>
-          <ul>
+        <nav className="m-0 flex w-full flex-row content-center justify-center [&_a:hover]:bg-[#454F73 px-1.25 py-3 [&_a]:p-[10px] [&_a]:text-[20px] [&_a]:no-underline [&_a]:transition-all [&_a]:duration-250 [&_a:hover]:cursor-pointer [&_a:hover]:rounded-[10px] bg-[#576490] [&_a:hover]:text-[aliceblue]">
+          <ul className="flex list-none gap-40 p-0">
             <li><Link to="/">Home</Link></li>
             {!isLoading && user && (
               <>

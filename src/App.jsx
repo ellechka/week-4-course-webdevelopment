@@ -1,4 +1,3 @@
-import './App.css';
 import Home from './view/Home.jsx';
 import {Route, BrowserRouter, Routes} from 'react-router';
 import Layout from './components/Layout.jsx';
